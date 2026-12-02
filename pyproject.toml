@@ -25,3 +25,11 @@ dev = [
 # not installed — run from the repo root (same convention as r_doc_mcp)
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.ruff.lint.per-file-ignores]
+# Findings that predate CI (ruff 0.17 defaults). Code left as-is; drop entries as the files are fixed.
+"r_assist/agent.py" = ["TRY004"]
+"r_assist/graph.py" = ["BLE001", "I001"]
+"tests/_stub_stream_server.py" = ["PLR0402", "RUF059", "SIM905"]
+"tests/test_graph.py" = ["I001"]
+"tests/test_prompts.py" = ["PLW1510"]
