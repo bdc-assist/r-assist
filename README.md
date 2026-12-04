@@ -100,6 +100,14 @@ with `?api=http://host:port`). `tests/ui/kg_demo.html` asks one question and dra
 tool call, coloured by category (hover a node for its details). To try it without any real services:
 `uv run python tests/_stub_stream_server.py` serves a fake slow agent on :8011.
 
+### Container image
+
+`Dockerfile` follows the `bdc-assist/ci` standard: `uvicorn r_assist.api:app` on `$PORT` (default `8000`) as UID
+`10001`; health: `GET /health`. This template's CI builds and scans the image but never pushes it. In a repo made
+from it, set `push: ${{ github.event_name == 'push' }}` in `.github/workflows/ci.yml` to publish
+`ghcr.io/bdc-assist/<repo>:sha-<commit>`. Config folders ship in the image (`CONFIG_DIR` picks one); a deployment
+may mount its own YAML, such as `mcp_servers.yaml`, but never `.py` files.
+
 ## Configure for your project
 
 1. `config/project.yaml`: set `name`, `short_name`, `assistant_name`, and `followups` (how many follow-up questions to suggest);
